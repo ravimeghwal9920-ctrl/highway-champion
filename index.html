@@ -159,8 +159,32 @@ function update(){
  if(musicOn && score%18===0)beep(220+(score%4)*55,0.07);
 }
 function frame(){update();draw();requestAnimationFrame(frame)}
-function move(dir){if(!running||paused||ended)return;player.lane=Math.max(0,Math.min(2,player.lane+dir));player.x=lanes[player.lane]}
-function start(){traffic=[];score=0;mission=0;spawn=0;speed=4;player.lane=1;player.x=lanes[1];player.color=$('#carColor').value;running=true;paused=false;ended=false;$('#score').textContent='0';$('#mission').textContent='0/100';$('#level').textContent=level;$('#start').style.display='none';$('#over').style.display='none';$('#pause').textContent='⏸️ PAUSE'}
+function move(dir){if(!running||paused||ended)return;player.lane=Math.max(0,Math.min(2,player.lane+dir));player.x=lanes[player.l
+ 
+function start(){
+  traffic=[];
+  score=0;
+  mission=0;
+  spawn=0;
+  speed=4;
+  player.lane=1;
+  player.x=lanes[1];
+  player.color=$('#carColor').value;
+  running=true;
+  paused=false;
+  ended=false;
+
+  $('#score').textContent='0';
+  $('#mission').textContent='0/100';
+  $('#level').textContent=level;
+
+  $('#start').style.display='none';
+  $('#over').style.display='none';
+  $('#pause').textContent='⏸️ PAUSE';
+
+  draw();
+}
+                   
 function endGame(){running=false;ended=true;$('#finalScore').textContent=score;$('#over').style.display='flex'}
 function togglePause(){if(!running||ended)return;paused=!paused;$('#pause').textContent=paused?'▶️ RESUME':'⏸️ PAUSE'}
 $('startBtn').onclick=start;$('againBtn').onclick=start;$('restart').onclick=start;$('pause').onclick=togglePause;
